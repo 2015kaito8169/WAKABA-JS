@@ -1,269 +1,269 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WAKABA-JS 2.0</title>
-<link href="若葉JS ロゴ.png" rel="icon">
-<style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--line:#2a3b56;--text:#edf4ff;--muted:#9db0ca;--green:#73e0ad;--red:#ff8998;--yellow:#ffd479}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif}
-header{padding:20px 4vw;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
-.logo{font-size:26px;font-weight:900;letter-spacing:.07em}.logo span{color:var(--green)}.sub{color:var(--muted);font-size:13px}
-main{max-width:1450px;margin:auto;padding:24px 3vw 48px}h1{font-size:clamp(23px,3vw,34px);margin:0 0 6px}p{color:var(--muted)}
-.toolbar{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0}
-button{cursor:pointer;border:1px solid var(--line);border-radius:9px;padding:10px 15px;background:#1a2a43;color:var(--text);font-weight:700}
-button.primary{background:var(--green);border-color:var(--green);color:#082017}button:hover{filter:brightness(1.12)}
-.grid,.below{display:grid;grid-template-columns:1fr 1fr;gap:15px}.panel{min-width:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
-.head{padding:13px 16px;border-bottom:1px solid var(--line);font-weight:800;display:flex;justify-content:space-between}.head small{font-weight:400;color:var(--muted)}
-textarea,pre{font:14px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
-textarea{width:100%;height:480px;resize:vertical;border:0;outline:0;padding:17px;background:#0c1525;color:#e2edff;tab-size:2}
-pre{height:480px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:17px;background:#0c1525;color:#bfe8d1}
-.status{padding:10px 15px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);min-height:38px}.ok{color:var(--green)}.error{color:var(--red)}
-.below{margin-top:15px}.docs{padding:15px;font-size:13px;line-height:1.75;color:var(--muted)}.docs h3{color:var(--text);margin:2px 0 7px}.docs code{color:#c9e5ff;background:#0b1525;padding:2px 5px;border-radius:4px}.docs ul{padding-left:20px;margin:5px 0 15px}
-.demo{padding:15px}.demo input{background:#0b1525;color:white;border:1px solid var(--line);border-radius:7px;padding:9px}.demo span{display:inline-block;margin-left:8px}
-@media(max-width:850px){.grid,.below{grid-template-columns:1fr}textarea,pre{height:350px}header{align-items:flex-start;flex-direction:column}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WAKABA-JS | 公式サイト</title>
+  <style>
+    /* 全体のベース設定（ダウンロードページと統一） */
+    body {
+      font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      line-height: 1.7;
+      color: #333;
+      background-color: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ヘッダー・ナビゲーション */
+    header {
+      background: #ffffff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #2a31f7;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links a {
+      color: #444;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+      margin-left: 20px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #2a31f7;
+    }
+
+    /* メインビジュアル（ヒーローエリア） */
+    .hero {
+      background: linear-gradient(135deg, #2a31f7 0%, #15199c 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .hero h1 {
+      font-size: 36px;
+      margin: 0 0 16px 0;
+      letter-spacing: 1px;
+    }
+
+    .hero p {
+      font-size: 17px;
+      max-width: 600px;
+      margin: 0 auto 36px auto;
+      opacity: 0.9;
+    }
+
+    /* ボタン群 */
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary, .btn-secondary {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      width: 240px;
+      height: 50px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    /* メインボタン（Web版起動など） */
+    .btn-primary {
+      background: #ffffff;
+      color: #2a31f7;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-primary:hover {
+      background: #f0f2ff;
+      transform: translateY(-2px);
+    }
+
+    /* サブボタン（ダウンロードページへ） */
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      border: 2px solid #ffffff;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateY(-2px);
+    }
+
+    /* メインコンテンツ枠 */
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .section-card {
+      background: #ffffff;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      margin-bottom: 32px;
+    }
+
+    h2 {
+      font-size: 24px;
+      color: #222;
+      margin-top: 0;
+      margin-bottom: 24px;
+      padding-left: 12px;
+      border-left: 5px solid #2a31f7;
+    }
+
+    /* 3つの特徴グリッド */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .feature-item {
+      background: #f8f9ff;
+      border: 1px solid #e2e6ff;
+      border-radius: 8px;
+      padding: 24px;
+    }
+
+    .feature-item h3 {
+      font-size: 18px;
+      color: #2a31f7;
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+
+    .feature-item p {
+      font-size: 14px;
+      margin: 0;
+      color: #555;
+    }
+
+    /* コードプレビュー風ボックス */
+    .code-box {
+      background: #1e1e2e;
+      color: #cdd6f4;
+      padding: 20px;
+      border-radius: 8px;
+      font-family: Consolas, Monaco, "Andale Mono", monospace;
+      font-size: 14px;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+
+    .code-comment { color: #6c7086; }
+    .code-keyword { color: #89b4fa; }
+    .code-string { color: #a6e3a1; }
+
+    /* フッター */
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      color: #777;
+      font-size: 13px;
+    }
+  </style>
 </head>
 <body>
-<header><div class="logo">WAKABA<span>-JS</span> 2.0</div><div class="sub">やさしく書いて、JavaScriptにコンパイル。</div></header>
-<main>
-<h1>WAKABA-JS エディター</h1>
-<p>左側にWAKABA-JSを書き、「JavaScriptに変換」を押してください。実行はこのページのHTML要素に対して行われます。</p>
-<div class="toolbar">
-<button class="primary" id="compile">JavaScriptに変換</button><button id="run">実行する</button><button id="copy">JSをコピー</button><button id="download">JSを保存</button><button id="sample">サンプル</button><button id="clear">クリア</button>
-</div>
-<div class="grid">
-<section class="panel"><div class="head">WAKABA-JS コード <small>入力エリア</small></div>
-<textarea id="source" spellcheck="false">com// WAKABA-JS 2.0 サンプル
 
-名前="わかば"
-message("こんにちは！")
-message(#名前)
+  <!-- ヘッダー -->
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">WAKABA-JS</a>
+      <nav class="nav-links">
+        <a href="#features">特徴</a>
+        <a href="#about">選べる2つのスタイル</a>
+        <a href="download.html">ダウンロード</a>
+      </nav>
+    </div>
+  </header>
 
-入力=getInputID("name")
-message(#入力)
+  <!-- ヒーローセクション -->
+  <section class="hero">
+    <h1>もっと自由に、軽快に。<br>WAKABA-JS</h1>
+    <p>ブラウザですぐに使えるWeb版と、ネット環境を気にせず使えるWindowsソフト版。あなたの環境に合わせて選べる次世代ツール。</p>
+    <div class="btn-group">
+      <!-- Web版アプリ本体へのリンク（必要に応じてhrefを変更してください） -->
+      <a href="editor.html" class="btn-primary">Web版を今すぐ使う</a>
+      <!-- 先ほど作成したダウンロードページのファイル名に合わせてください -->
+      <a href="download.html" class="btn-secondary">ソフト版をダウンロード</a>
+    </div>
+  </section>
 
-確認=conf("続けますか？")
-if(確認){
-  message("続行します")
-}
+  <!-- メインコンテンツ -->
+  <div class="container">
 
-回答=prp("好きな言葉を入力してください")
-log(#回答)
-cav("これは警告ログです")
+    <!-- 特徴セクション -->
+    <section id="features" class="section-card">
+      <h2>WAKABA-JSの特徴</h2>
+      <div class="features-grid">
+        <div class="feature-item">
+          <h3>🚀 すぐに始められる</h3>
+          <p>Webサイト版ならインストール不要。アクセスした瞬間から最新の機能と整ったレイアウトで利用できます。</p>
+        </div>
+        <div class="feature-item">
+          <h3>💻 オフライン完全対応</h3>
+          <p>Windows向けソフト版をダウンロードすれば、インターネット接続やメンテナンスを気にせず作業に集中できます。</p>
+        </div>
+        <div class="feature-item">
+          <h3>✨ 先行機能（BETA）</h3>
+          <p>ソフト版では、開発中の新しい機能（BETA版）がいち早く搭載されることがあり、新しい体験を楽しめます。</p>
+        </div>
+      </div>
+    </section>
 
-setTextID("result", "実行完了！")
-</textarea>
-<div class="status" id="leftStatus">準備完了</div></section>
-<section class="panel"><div class="head">JavaScript 出力 <small>コンパイル結果</small></div>
-<pre id="output">// 変換結果がここに表示されます。</pre><div class="status" id="rightStatus">未コンパイル</div></section>
-</div>
-<div class="below">
-<section class="panel"><div class="head">HTML連携デモ</div><div class="demo">
-<label for="name">Input（id="name"）：</label><input id="name" value="WAKABA-JS">
-<p><code>getInputID("name")</code> で値を取得できます。</p>
-<label for="result">表示先：</label><span id="result">ここにテキストを表示できます。</span>
-</div></section>
-<section class="panel"><div class="head">言語仕様・使い方</div><div class="docs">
-<h3>基本命令</h3><ul>
-<li><code>message(値)</code>：アラート</li><li><code>名前="文字列"</code>：変数への代入。再代入にも対応</li>
-<li><code>#変数名</code>：変数の値を参照</li><li><code>getInputID("id")</code>：Inputの値を取得</li>
-<li><code>getTextID("id")</code> / <code>setTextID("id", 値)</code>：要素の文字を取得・変更</li>
-<li><code>setInputID("id", 値)</code>：Inputの値を変更</li><li><code>com// コメント</code>：1行コメント</li>
-<li><code>log()</code> / <code>errlog()</code> / <code>cav()</code>：ログ・エラー・警告</li><li><code>conf()</code> / <code>prp()</code>：確認・入力ダイアログ</li>
-</ul>
-<h3>制御構文</h3><ul>
-<li><code>if(条件){...} elif(条件){...} else{...}</code></li>
-<li><code>switch(式){</code>、<code>case "A":</code>、<code>default:</code>、<code>break</code></li>
-<li><code>func 関数名(引数){...}</code>：非同期関数。関数呼び出しは自動で待機</li>
-<li><code>return 値</code>：戻り値</li><li><code>wait(1000)</code>：指定ミリ秒待つ</li>
-<li><code>and / or / not</code>：論理演算子。<code>=</code> は比較演算子として扱う</li>
-</ul>
-<p><strong>注意：</strong>実行ボタンは入力コードを現在のページ上で実行します。信頼できる自分のコードだけを実行してください。</p>
-</div></section>
-</div>
-</main>
-<script>
-const $=id=>document.getElementById(id);
-let compiled="";
-const identifier=/^[A-Za-z_$一-龯ぁ-んァ-ヶ][\w$一-龯ぁ-んァ-ヶ]*$/u;
+    <!-- イメージ・サンプルセクション -->
+    <section id="about" class="section-card">
+      <h2>シンプルで扱いやすい設計</h2>
+      <p>初心者から上級者まで直感的に扱えるように設計されています。</p>
+      <div class="code-box">
+        <span class="code-comment">// WAKABA-JS イメージサンプル</span><br>
+        <span class="code-keyword">const</span> wakaba = <span class="code-keyword">new</span> WakabaJS({<br>
+        &nbsp;&nbsp;mode: <span class="code-string">'offline-ready'</span>,<br>
+        &nbsp;&nbsp;version: <span class="code-string">'2.0.0'</span><br>
+        });<br>
+        wakaba.start();
+      </div>
+    </section>
 
-function replaceVars(s){
-  return s.replace(/#([A-Za-z_$一-龯ぁ-んァ-ヶ][\w$一-龯ぁ-んァ-ヶ]*)/gu,"$1");
-}
-function cleanLine(s){
-  let q="",esc=false;
-  for(let i=0;i<s.length-1;i++){
-    const c=s[i];
-    if(esc){esc=false;continue}
-    if(c==="\\"){esc=true;continue}
-    if(q){if(c===q)q="";continue}
-    if(c==="'"||c==='"'||c==="`"){q=c;continue}
-    if(s.slice(i,i+2)==="//")return s.slice(0,i);
-  }
-  return s;
-}
-function splitArgs(s){
-  const result=[];let start=0,depth=0,q="",esc=false;
-  for(let i=0;i<s.length;i++){
-    const c=s[i];
-    if(esc){esc=false;continue}
-    if(c==="\\"){esc=true;continue}
-    if(q){if(c===q)q="";continue}
-    if(c==="'"||c==='"'||c==="`"){q=c;continue}
-    if("([{".includes(c))depth++;
-    if(")]}".includes(c))depth--;
-    if(c===","&&depth===0){result.push(s.slice(start,i).trim());start=i+1}
-  }
-  if(s.slice(start).trim())result.push(s.slice(start).trim());
-  return result;
-}
-function expr(s){
-  let v=replaceVars(s.trim());
-  v=v.replace(/\band\b/g,"&&").replace(/\bor\b/g,"||").replace(/\bnot\b/g,"!");
-  // 単独の = だけを厳密比較に変換。==、===、!=、<=、>= は維持する
-  v=v.replace(/(?<![=!<>])=(?!=)/g,"===");
-  return v;
-}
-function compile(source){
-  const lines=source.replace(/\r/g,"").split("\n"),out=[],stack=[],declared=new Set();
-  let lastClosedConditional=false;
-  const fail=(n,msg)=>{throw new Error(`${n}行目：${msg}`)};
-  for(let i=0;i<lines.length;i++){
-    let t=lines[i].trim();if(!t)continue;
-    if(t.startsWith("com//")){out.push("//"+t.slice(5));continue}
-    if(t.startsWith("//")){out.push(t);continue}
-    t=cleanLine(t).trim();if(!t)continue;
-    let m,a;
-    if(!/^elif\s*\(/.test(t)&&!/^else\s*\{/.test(t)&&t!=="}")lastClosedConditional=false;
-    if((m=t.match(/^func\s+([\w$一-龯ぁ-んァ-ヶ]+)\s*\((.*?)\)\s*\{$/u))){
-      out.push(`async function ${m[1]}(${m[2]}) {`);stack.push({close:"}",kind:"func",line:i+1});continue;
-    }
-    if((m=t.match(/^if\s*\((.*)\)\s*\{$/))){
-      out.push(`if (${expr(m[1])}) {`);stack.push({close:"}",kind:"if",line:i+1});lastClosedConditional=false;continue;
-    }
-    if((m=t.match(/^elif\s*\((.*)\)\s*\{$/))){
-      if(!lastClosedConditional)fail(i+1,"elif の前に閉じた if / elif ブロックが必要です");
-      out.push(`else if (${expr(m[1])}) {`);stack.push({close:"}",kind:"elif",line:i+1});lastClosedConditional=false;continue;
-    }
-    if(/^else\s*\{$/.test(t)){
-      if(!lastClosedConditional)fail(i+1,"else の前に閉じた if / elif ブロックが必要です");
-      out.push("else {");stack.push({close:"}",kind:"else",line:i+1});lastClosedConditional=false;continue;
-    }
-    if((m=t.match(/^switch\s*\((.*)\)\s*\{$/))){
-      out.push(`switch (${expr(m[1])}) {`);stack.push({close:"}",kind:"switch",line:i+1});continue;
-    }
-    if((m=t.match(/^case\s+(.+):$/))){
-      out.push(`case ${expr(m[1])}:`);continue;
-    }
-    if(t==="default:"){out.push("default:");continue}
-    if(t==="break"||t==="break;"){out.push("break;");continue}
-    if(t==="}"){if(!stack.length)fail(i+1,"閉じる必要のない } があります");const closed=stack.pop();lastClosedConditional=["if","elif"].includes(closed.kind);out.push("}");continue}
-    if(t==="return"||t.startsWith("return ")){
-      out.push(t==="return"?"return;":`return ${expr(t.slice(7).replace(/;$/,""))};`);continue;
-    }
-    if((m=t.match(/^(message|log|errlog|cav|conf|prp)\s*\((.*)\)\s*;?$/))){
-      const fn={message:"alert",log:"console.log",errlog:"console.error",cav:"console.warn",conf:"confirm",prp:"prompt"}[m[1]];
-      out.push(`${fn}(${expr(m[2])});`);continue;
-    }
-    if((m=t.match(/^(getInputID|getTextID)\s*\((.*)\)\s*;?$/))){
-      out.push(`WAKABA.${m[1]}(${expr(m[2])});`);continue;
-    }
-    if((m=t.match(/^(setInputID|setTextID)\s*\((.*)\)\s*;?$/))){
-      a=splitArgs(m[2]);if(a.length!==2)fail(i+1,`${m[1]} には2つの引数が必要です`);
-      out.push(`WAKABA.${m[1]}(${expr(a[0])},${expr(a[1])});`);continue;
-    }
-    if((m=t.match(/^wait\s*\((.*)\)\s*;?$/))){
-      out.push(`await new Promise(resolve => setTimeout(resolve, ${expr(m[1])}));`);continue;
-    }
-    if((m=t.match(/^([\w$一-龯ぁ-んァ-ヶ]+)\s*=\s*(.+)$/u))){
-      if(!identifier.test(m[1]))fail(i+1,"変数名が正しくありません");
-      let rhs=expr(m[2].replace(/;$/,"").trim());
-      rhs=rhs.replace(/^(conf|prp)\s*\(/,x=>x==="conf("?"confirm(":"prompt(");
-      rhs=rhs.replace(/^(getInputID|getTextID)\s*\(/,(x)=>"WAKABA."+x);
-      // 定義した非同期関数の呼び出しは await を付ける（単純な先頭呼び出し）
-      rhs=rhs.replace(/^([A-Za-z_$一-龯ぁ-んァ-ヶ][\w$一-龯ぁ-んァ-ヶ]*)\s*\(/,"await $1(");
-      const declaration=declared.has(m[1])?"":"let ";declared.add(m[1]);
-      out.push(`${declaration}${m[1]} = ${rhs};`);continue;
-    }
-    if((m=t.match(/^([\w$一-龯ぁ-んァ-ヶ]+)\s*\((.*)\)\s*;?$/u))){
-      const call=`${m[1]}(${expr(m[2])})`;
-      out.push(`await ${call};`);continue;
-    }
-    fail(i+1,`認識できない書き方です「${t}」`);
-  }
-  if(stack.length){const top=stack[stack.length-1];throw new Error(`${top.line}行目：{ } の閉じ忘れがあります`)}
-  const body=out.join("\n");
-  return `// WAKABA-JS 2.0 compile result
+  </div>
 
-(async function(){
-${body}
-})();
-`;
-}
-function compileNow(){
-  try{
-    compiled=compile($("source").value);$("output").textContent=compiled;
-    $("leftStatus").textContent="コンパイル成功";$("leftStatus").className="status ok";
-    $("rightStatus").textContent="JavaScriptを生成しました";$("rightStatus").className="status ok";return true;
-  }catch(e){
-    compiled="";$("output").textContent="// コンパイルエラー";
-    $("leftStatus").textContent=e.message;$("leftStatus").className="status error";
-    $("rightStatus").textContent="エラーを修正してください";$("rightStatus").className="status error";return false;
-  }
-}
-$("compile").onclick=compileNow;
-$("run").onclick=async()=>{
-  if(!compileNow())return;
-  try{
-    const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
-    await new AsyncFunction(compiled)();
-    $("rightStatus").textContent="実行が完了しました";$("rightStatus").className="status ok";
-  }catch(e){
-    $("rightStatus").textContent="実行エラー："+e.message;$("rightStatus").className="status error";
-    console.error(e);
-  }
-};
-$("copy").onclick=async()=>{
-  if(!compiled&&!compileNow())return;
-  try{await navigator.clipboard.writeText(compiled);$("rightStatus").textContent="コピーしました";$("rightStatus").className="status ok"}
-  catch(e){$("rightStatus").textContent="コピーできません。HTTPS環境でお試しください";$("rightStatus").className="status error"}
-};
-$("download").onclick=()=>{
-  if(!compiled&&!compileNow())return;
-  const u=URL.createObjectURL(new Blob([compiled],{type:"text/javascript"}));
-  const a=document.createElement("a");a.href=u;a.download="wakaba.js";a.click();
-  setTimeout(()=>URL.revokeObjectURL(u),1000);
-};
-$("sample").onclick=()=>{
-  $("source").value=`com// WAKABA-JS 2.0 サンプル
+  <!-- フッター -->
+  <footer>
+    &copy; 2026 WAKABA-JS Project. All Rights Reserved.
+  </footer>
 
-名前="わかば"
-message("こんにちは！")
-message(#名前)
-
-入力=getInputID("name")
-message(#入力)
-
-if(confirm("実行しますか？")){
-  message("続行します")
-}
-else{
-message(キャンセルされました)
-}
-回答=prp("好きな言葉を入力してください")
-log(#回答)
-cav("警告ログ")
-
-setTextID("result", "実行完了！")`;
-  compileNow();
-};
-$("clear").onclick=()=>{
-  $("source").value="";$("output").textContent="// 変換結果がここに表示されます。";compiled="";
-  $("leftStatus").textContent="クリアしました";$("leftStatus").className="status";
-  $("rightStatus").textContent="未コンパイル";$("rightStatus").className="status";
-};
-</script>
 </body>
 </html>
