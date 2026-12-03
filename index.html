@@ -248,14 +248,29 @@
     <section id="about" class="section-card">
       <h2>シンプルで扱いやすい設計</h2>
       <p>初心者から上級者まで直感的に扱えるように設計されています。</p>
-      <div class="code-box">
-        <span class="code-comment">// WAKABA-JS イメージサンプル</span><br>
-        <span class="code-keyword">const</span> wakaba = <span class="code-keyword">new</span> WakabaJS({<br>
-        &nbsp;&nbsp;mode: <span class="code-string">'offline-ready'</span>,<br>
-        &nbsp;&nbsp;version: <span class="code-string">'2.0.0'</span><br>
-        });<br>
-        wakaba.start();
-      </div>
+     <div class="code-box">
+  <span class="code-comment">com// WAKABA-JS サンプルコード：ログイン判定とメッセージ表示</span><br>
+  <span class="code-keyword">func</span> checkUser(targetId){<br>
+  &nbsp;&nbsp;userName = getInputID(<span class="code-string">"user_input"</span>)<br>
+  &nbsp;&nbsp;passCode = prp(<span class="code-string">"合言葉を入力してください"</span>)<br><br>
+  &nbsp;&nbsp;<span class="code-keyword">if</span>(#userName = <span class="code-string">""</span> <span class="code-keyword">or</span> #passCode = <span class="code-string">""</span>){<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;errlog(<span class="code-string">"未入力の項目があります"</span>)<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> <span class="code-string">"ERROR"</span><br>
+  &nbsp;&nbsp;} <span class="code-keyword">elif</span>(#passCode = <span class="code-string">"wakaba20"</span> <span class="code-keyword">and</span> <span class="code-keyword">not</span> #userName = <span class="code-string">"guest"</span>){<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;setTextID(#targetId, <span class="code-string">"認証中..."</span>)<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;wait(1000) <span class="code-comment">com// 1秒待機</span><br>
+  &nbsp;&nbsp;&nbsp;&nbsp;message(#userName + <span class="code-string">"さん、ようこそ！"</span>)<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> <span class="code-string">"OK"</span><br>
+  &nbsp;&nbsp;} <span class="code-keyword">else</span> {<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;cav(<span class="code-string">"認証に失敗しました"</span>)<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> <span class="code-string">"NG"</span><br>
+  &nbsp;&nbsp;}<br>
+  }<br><br>
+  <span class="code-comment">com// 非同期関数の呼び出し（自動で完了を待機）</span><br>
+  result = checkUser(<span class="code-string">"status_text"</span>)<br>
+  log(#result)
+</div>
+
     </section>
 
   </div>
